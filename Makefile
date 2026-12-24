@@ -1,5 +1,6 @@
 SHELL=bash
-CFLAGS=-std=gnu99 -static -s -Wall -Werror -O3
+# PIE, so as not to share an address with the programs it starts: perf then loses the callers in those without PIE.
+CFLAGS=-std=gnu99 -static-pie -fPIE -s -Wall -Werror -O3
 
 TEST_PACKAGE_DEPS := build-essential python python-pip procps python-dev python-setuptools
 
